@@ -1,0 +1,18 @@
+# MATLAB temporary & binary files
+*.asv
+*.mat
+*.mex*
+*.fig
+
+# Raw image datasets
+*.bmp
+*.png
+*.jpg
+*.jpeg
+
+# Office & OS temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.DS_Store
+Thumbs.db
