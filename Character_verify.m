@@ -82,7 +82,7 @@ std_turn_xy_stable = stdKP.turn_xy(stable_turn_idx,:);
 % Number of stable points (end + turn combined)
 numStable = size(std_end_feat_stable,1) + size(std_turn_feat_stable,1);
 
-% Allocate storage for coordinates: 50 × (2*numStable)
+% Allocate storage for coordinates: 50 x (2*numStable)
 train_stable_coords = nan(50, 2*numStable);
 
 % Get coordinate features
@@ -231,10 +231,10 @@ function features = extract_all_features(rgbimage)
     Y = 0.299 * rgbdouble(:,:,1) + 0.587 * rgbdouble(:,:,2) + 0.114 * rgbdouble(:,:,3);
     binaryimage = Y < 220;  % Thresholding
 
-    % Stroke features (1–10)
+    % Stroke features (1-10)
     stroke_features = extract_stroke_features(binaryimage);
 
-    % Moment features (11–19)
+    % Moment features (11-19)
     [m0, n0] = compute_centroids(binaryimage);
     V20 = compute_moment_features(binaryimage, m0, n0, 2, 0);
     V11 = compute_moment_features(binaryimage, m0, n0, 1, 1);
@@ -245,10 +245,10 @@ function features = extract_all_features(rgbimage)
     V03 = compute_moment_features(binaryimage, m0, n0, 0, 3);
     moment_features = [m0, n0, V20, V11, V02, V30, V21, V12, V03];
 
-    % Intensity features (20–21) 
+    % Intensity features (20-21) 
     intensity_features = extract_intensity_features(rgbimage);
 
-    % Erosion features (22–24)
+    % Erosion features (22-24)
     erosion_features = extract_erosion_features(binaryimage);
 
     % Combining all features
